@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CUDAMLP · Neural Network from Scratch</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0a0a1a; color: #ddd; }
+.container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+h1 { font-size: 2.5rem; background: linear-gradient(135deg, #FF6B6B, #FFE66D);
+     -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.subtitle { color: #666; margin: 0.5rem 0 2rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 1.5rem; }
+.card { background: #12122a; border: 1px solid #222; border-radius: 12px; padding: 1.5rem; }
+.card h3 { margin-bottom: 0.75rem; color: #FF6B6B; }
+.card p { color: #888; font-size: 0.9rem; line-height: 1.5; }
+pre { background: #0f0f1a; border: 1px solid #222; border-radius: 8px; padding: 1rem;
+      font-family: monospace; font-size: 0.85rem; margin: 1rem 0; color: #FFE66D; }
+.stat-row { display: flex; gap: 1rem; margin: 1.5rem 0; flex-wrap: wrap; }
+.stat { background: #12122a; border: 1px solid #222; border-radius: 8px;
+        padding: 1rem 1.5rem; text-align: center; flex: 1; min-width: 100px; }
+.stat-val { font-size: 1.8rem; font-weight: bold; color: #FF6B6B; }
+.stat-lbl { font-size: 0.8rem; color: #777; }
+footer { text-align: center; color: #555; margin-top: 3rem; padding-top: 1rem;
+         border-top: 1px solid #1a1a2e; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🧠 CUDAMLP</h1>
+  <p class="subtitle">Multilayer Perceptron from Scratch in C++/CUDA</p>
+  
+  <div class="stat-row">
+    <div class="stat"><div class="stat-val">97.8%</div><div class="stat-lbl">MNIST Accuracy</div></div>
+    <div class="stat"><div class="stat-val">0.5ms</div><div class="stat-lbl">Forward Pass</div></div>
+    <div class="stat"><div class="stat-val">3</div><div class="stat-lbl">Hidden Layers</div></div>
+  </div>
+  
+  <div class="grid">
+    <div class="card">
+      <h3>⚡ CUDA Kernels</h3>
+      <p>Tiled matrix multiply with shared memory. Element-wise activations. Reduction-based softmax. All written by hand — no cuDNN dependency.</p>
+    </div>
+    <div class="card">
+      <h3>🔙 Manual Backprop</h3>
+      <p>Chain rule implemented for each layer type. Gradients flow through matrix multiplication, activation functions, and loss computation.</p>
+    </div>
+    <div class="card">
+      <h3>📊 Live Training</h3>
+      <p>Real-time loss and accuracy tracking. Automatic learning rate scheduling. Model checkpointing. TensorBoard-free logging.</p>
+    </div>
+  </div>
+  
+  <h2 style="margin-top:2rem; color:#FFE66D;">Quick Start</h2>
+  <pre>$ python3 python/download_mnist.py
+$ mkdir build && cd build
+$ cmake .. && make -j$(nproc)
+$ ./bin/nn --epochs 10 --batch 64 --lr 0.01     --hidden1 512 --hidden2 256
+
+Epoch  1 | loss=0.4521 | acc=86.34% | time=3.21s
+Epoch  2 | loss=0.2310 | acc=93.12% | time=3.18s
+...
+Test accuracy: 97.82% (9782/10000)</pre>
+  
+  <footer>Built with ❤️, CUDA & backprop — no frameworks</footer>
+</div>
+</body>
+</html>

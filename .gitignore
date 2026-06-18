@@ -1,0 +1,17 @@
+build/
+bin/
+*.o
+*.obj
+*.out
+__pycache__/
+*.pyc
+*.pyo
+.vscode/
+.idea/
+*~
+.DS_Store
+models/*.bin
+data/*-ubyte
+output/
+logs/
+*.log

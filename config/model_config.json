@@ -1,0 +1,1 @@
+{"architecture": [784, 512, 256, 10], "activations": ["relu", "relu", "softmax"], "learning_rate": 0.001, "optimizer": "adam", "batch_size": 64, "epochs": 10, "dropout": 0.2}
